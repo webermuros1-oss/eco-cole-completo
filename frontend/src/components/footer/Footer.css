@@ -1,0 +1,178 @@
+/* === PREMIUM FOOTER CSS === */
+
+.footer {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    color: #1d2b1f;
+    width: 100%;
+    position: relative;
+    z-index: 100;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.05);
+}
+
+.footerInner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* LOGO SECTION */
+.footerLogo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.3s ease;
+}
+
+.footerLogo:hover {
+    transform: translateY(-2px);
+}
+
+.footerCircle {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    background: rgba(0, 210, 63, 0.05);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 210, 63, 0.1);
+    overflow: hidden;
+}
+
+.footerCircleOverlay {
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: conic-gradient(from 0deg, transparent, rgba(0, 210, 63, 0.2), transparent);
+    animation: rotateFooter 6s linear infinite;
+}
+
+@keyframes rotateFooter {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.footerLogoImage {
+    width: 35px;
+    height: auto;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 10px rgba(0, 210, 63, 0.3));
+}
+
+.footerLogoText {
+    display: flex;
+    flex-direction: column;
+}
+
+.logoText {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #1d2b1f;
+}
+
+.logoText strong {
+    color: #00d23f;
+    background: linear-gradient(to right, #00d23f, #c1ff72);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logoTagline {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* LINKS SECTION */
+.footerLinks {
+    display: flex;
+    gap: 35px;
+}
+
+.footerLinks span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #555e55;
+    cursor: pointer;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.footerLinks span:hover {
+    color: #00d23f;
+}
+
+.footerLinks span::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #00d23f;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.footerLinks span:hover::after {
+    width: 100%;
+}
+
+/* COPYRIGHT */
+.footerCopy {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+    .footerInner {
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .footerLinks {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logoText {
+        font-size: 1.3rem;
+    }
+
+    .footerLinks {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .footerLogo {
+        flex-direction: column;
+    }
+}
